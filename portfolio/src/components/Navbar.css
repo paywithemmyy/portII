@@ -1,0 +1,107 @@
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 6%;
+  transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+}
+
+.nav--scrolled {
+  background: rgba(12,12,12,0.92);
+  backdrop-filter: blur(16px);
+  padding: 14px 6%;
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.nav__logo {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav__logo-bracket {
+  color: var(--lime);
+  font-style: italic;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 2px;
+}
+
+.nav__link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--text-2);
+  padding: 6px 12px;
+  border-radius: 4px;
+  text-transform: lowercase;
+  transition: color var(--transition), background var(--transition);
+}
+
+.nav__link:hover { color: var(--text); }
+.nav__link--active { color: var(--lime); }
+
+.nav__cta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--bg);
+  background: var(--lime);
+  padding: 7px 16px;
+  border-radius: 4px;
+  margin-left: 12px;
+  font-weight: 500;
+  transition: background var(--transition), transform var(--transition);
+}
+.nav__cta:hover { background: #d4ff1a; transform: translateY(-1px); }
+
+.nav__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+
+.nav__burger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.nav__burger--open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav__burger--open span:nth-child(2) { opacity: 0; }
+.nav__burger--open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+@media (max-width: 768px) {
+  .nav__links {
+    display: none;
+    position: fixed;
+    top: 60px; left: 0; right: 0;
+    background: rgba(12,12,12,0.98);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px 6% 32px;
+    border-bottom: 1px solid var(--border);
+    gap: 4px;
+  }
+  .nav__links--open { display: flex; }
+  .nav__link { font-size: 14px; padding: 12px 4px; }
+  .nav__cta { margin: 12px 0 0; text-align: center; padding: 12px; }
+  .nav__burger { display: flex; }
+}

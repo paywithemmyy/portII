@@ -1,0 +1,119 @@
+.timeline {
+  position: relative;
+  margin-top: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 28px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--lime) 0%, var(--border) 60%, transparent 100%);
+}
+
+.timeline__item {
+  display: flex;
+  gap: 28px;
+  padding-bottom: 48px;
+  position: relative;
+}
+
+.timeline__icon {
+  width: 56px;
+  height: 56px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  z-index: 2;
+  position: relative;
+  transition: border-color var(--transition);
+}
+
+.timeline__item--dev .timeline__icon { border-color: rgba(200,255,0,0.4); }
+.timeline__item--business .timeline__icon { border-color: rgba(251,146,60,0.4); }
+.timeline__item--work .timeline__icon { border-color: rgba(96,165,250,0.4); }
+.timeline__item--edu .timeline__icon { border-color: rgba(167,139,250,0.4); }
+
+.timeline__body {
+  flex: 1;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  transition: border-color var(--transition);
+}
+
+.timeline__item:hover .timeline__body { border-color: rgba(255,255,255,0.1); }
+
+.timeline__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.timeline__role {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.timeline__org {
+  font-size: 13px;
+  color: var(--lime);
+  opacity: 0.7;
+}
+
+.timeline__period {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--text-3);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.timeline__points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeline__points li {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.7;
+  padding-left: 16px;
+  position: relative;
+}
+
+.timeline__points li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--lime);
+  opacity: 0.6;
+  font-size: 11px;
+  top: 3px;
+}
+
+@media (max-width: 560px) {
+  .timeline::before { left: 20px; }
+  .timeline__icon { width: 40px; height: 40px; font-size: 1rem; }
+  .timeline__header { flex-direction: column; }
+  .timeline__period { align-self: flex-start; }
+}
